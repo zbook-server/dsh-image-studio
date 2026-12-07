@@ -1,0 +1,138 @@
+{
+  "name": "dsh-image-studio",
+  "description": "Local image generation and editing for dsh: eight image tools over dsh-sd's GPU lease, and the browser image editor (Edit on chat images, editor modal, tool cards)",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./typert": "./lib/typert.host.js",
+    "./remote": "./lib/typert.remote-client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/typert.host.js",
+    "lib/typert.remote-client.js",
+    "server/rembg.py",
+    "patch.yml"
+  ],
+  "engines": {
+    "dsh": ">=0.2.3-alpha.4 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-tool",
+        "@deepseek-ai/dsh-client-ui-trajectory"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "pack:tarball": "node scripts/build.mjs && npm pack",
+    "release": "bash scripts/release.sh"
+  },
+  "dependencies": {
+    "sharp": "0.35.5",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.3",
+    "@deepseek-ai/dsh-attachment": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-fs": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": "~3.20.0-alpha.3"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0-alpha.3",
+    "@deepseek-ai/cordis-plugin-include": "~1.2.0-alpha.3",
+    "@deepseek-ai/cordis-plugin-loader": "~1.2.0-alpha.3",
+    "@deepseek-ai/dsh-agent": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-agent-loop-testkit": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-api-gateway": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-api-remotes": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-attachment": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-attachment-local": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-brand": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-locale": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-store": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-test-runtime": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-chat": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-tool": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-client-ui-trajectory": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-file-reference": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-fs": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-fs-sandbox": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-sandbox": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-sandbox-policy": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session-data-persisted": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-session-projection": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-subprocess": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-subprocess-local": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-system-prompt": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-token-meter": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tool-registry-native": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tool-testkit": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-typert-generator": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-typert-registry": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-code-language": "^0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-crypto": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-util-values": "0.2.3-alpha.4",
+    "@deepseek-ai/schemastery": "~3.20.0-alpha.3",
+    "@lexical/history": "^0.49.0",
+    "@lexical/plain-text": "^0.49.0",
+    "@lexical/text": "^0.49.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.20.1",
+    "@types/react": "~19.3.2",
+    "@types/react-dom": "~19.3.0",
+    "anser": "^2.3.6",
+    "clsx": "^2.1.1",
+    "diff": "^9.0.0",
+    "esbuild": "^0.25.0",
+    "immer": "^10.2.0",
+    "js-yaml": "^4.2.0",
+    "jsdom": "29.1.1",
+    "katex": "^0.18.10",
+    "lexical": "^0.49.0",
+    "lightningcss": "^1.33.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shiki": "^4.6.0",
+    "simple-icons": "^16.31.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11",
+    "zustand": "~4.5.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zbook-server/dsh-image-studio.git"
+  }
+}

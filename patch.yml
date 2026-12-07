@@ -1,0 +1,10 @@
+# dsh-image-studio: one Loader row for both halves. The package root is the
+# Host service `ctx.imageStudio` (the eight image tools on the root tool
+# registry, so every preset's chats see them, and the `imageStudio` Remote the
+# editor calls); its `dsh.client` declaration puts the browser half (Edit on
+# chat images, the editor modal, the image tool cards) into upstream's client
+# module table for the same row. Every Config field has a default; a profile
+# or a later bundle (a later bundle) restates the row's config.
+- insert:
+    - id: image-studio
+      name: dsh-image-studio
